@@ -1,0 +1,269 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f3f5f9;
+}
+
+/* Sidebar */
+
+.sidebar{
+    background:#1e293b;
+    min-height:100vh;
+    padding:25px 15px;
+}
+
+.logo{
+    color:#fff;
+    text-align:center;
+    margin-bottom:35px;
+    font-weight:700;
+}
+
+.sidebar .list-group{
+    border:none;
+}
+
+.sidebar .list-group-item{
+    background:transparent;
+    color:#cbd5e1;
+    border:none;
+    margin-bottom:8px;
+    border-radius:10px;
+    transition:.3s;
+    font-weight:500;
+}
+
+.sidebar .list-group-item:hover{
+    background:#334155;
+    color:#fff;
+}
+
+.sidebar .active{
+    background:#0d6efd !important;
+    color:#fff !important;
+}
+
+/* Main */
+
+.main{
+    padding:35px;
+}
+
+.main h2{
+    font-weight:700;
+    color:#1e293b;
+}
+
+.main p{
+    color:#64748b;
+}
+
+/* Refresh Button */
+
+#refreshBtn{
+    border-radius:10px;
+    padding:10px 25px;
+    font-weight:500;
+}
+
+/* Cards */
+
+.metric-card{
+    border:none;
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.metric-card:hover{
+    transform:translateY(-5px);
+}
+
+.metric-card h5{
+    color:#64748b;
+    font-size:16px;
+    margin-bottom:10px;
+}
+
+.metric-card h2{
+    font-size:34px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.progress{
+    height:10px;
+    border-radius:20px;
+    overflow:hidden;
+    background:#e5e7eb;
+}
+
+.progress-bar{
+    border-radius:20px;
+}
+
+/* Card */
+
+.card{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+/* Card Header */
+
+.card-header{
+    background:#ffffff;
+    border-bottom:1px solid #e5e7eb;
+    font-weight:600;
+    padding:18px 20px;
+}
+
+/* Services */
+
+.service-row{
+    cursor:pointer;
+    transition:.3s;
+}
+
+.service-row:hover{
+    background:#f1f5f9;
+}
+
+.service-row strong{
+    color:#1e293b;
+}
+
+.service-row small{
+    color:#64748b;
+}
+
+.badge{
+    padding:8px 14px;
+    font-size:13px;
+}
+
+/* Alerts */
+
+.alert{
+    border:none;
+    border-radius:12px;
+    margin-bottom:15px;
+    font-weight:500;
+}
+
+/* Modal */
+
+.modal-content{
+    border:none;
+    border-radius:18px;
+}
+
+.modal-header{
+    background:#0d6efd;
+    color:#fff;
+}
+
+.modal-header .btn-close{
+    filter:invert(1);
+}
+
+/* Skeleton Loading */
+
+.skeleton{
+    position:relative;
+    overflow:hidden;
+    background:#e2e8f0;
+}
+
+.skeleton::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-150px;
+    width:150px;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.7),
+        transparent
+    );
+    animation:loading 1.2s infinite;
+}
+
+@keyframes loading{
+
+    100%{
+        left:100%;
+    }
+
+}
+
+/* Spinner */
+
+.spinner-border{
+    margin-right:8px;
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.sidebar{
+    min-height:auto;
+}
+
+.main{
+    padding:20px;
+}
+
+.logo{
+    margin-bottom:20px;
+}
+
+}
+
+@media(max-width:768px){
+
+.metric-card{
+    margin-bottom:20px;
+}
+
+.main h2{
+    font-size:28px;
+}
+
+.card{
+    margin-bottom:20px;
+}
+
+}
+
+@media(max-width:576px){
+
+.main{
+    padding:15px;
+}
+
+.metric-card h2{
+    font-size:28px;
+}
+
+#refreshBtn{
+    width:100%;
+    margin-top:15px;
+}
+
+}

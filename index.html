@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PulseBoard Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container-fluid">
+
+<div class="row">
+
+<!-- Sidebar -->
+
+<div class="col-lg-2 sidebar">
+
+<h3 class="logo">PulseBoard</h3>
+
+<div class="list-group">
+
+<a href="#" class="list-group-item list-group-item-action active">
+Overview
+</a>
+
+<a href="#" class="list-group-item list-group-item-action">
+Services
+</a>
+
+<a href="#" class="list-group-item list-group-item-action">
+Alerts
+</a>
+
+<a href="#" class="list-group-item list-group-item-action">
+Logs
+</a>
+
+<a href="#" class="list-group-item list-group-item-action">
+Settings
+</a>
+
+</div>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="col-lg-10 main">
+
+<!-- Header -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2>Infrastructure Dashboard</h2>
+
+<p class="text-muted">
+Live monitoring of cloud servers
+</p>
+
+</div>
+
+<button class="btn btn-primary" id="refreshBtn">
+
+<span id="spinner"
+class="spinner-border spinner-border-sm d-none">
+</span>
+
+Refresh
+
+</button>
+
+</div>
+
+<!-- Metric Cards -->
+
+<div class="row" id="cards">
+
+<div class="col-md-3">
+
+<div class="card metric-card">
+
+<h5>CPU</h5>
+
+<h2 id="cpuValue">65%</h2>
+
+<div class="progress">
+
+<div class="progress-bar bg-success"
+id="cpuBar"
+style="width:65%">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card metric-card">
+
+<h5>Memory</h5>
+
+<h2 id="memoryValue">74%</h2>
+
+<div class="progress">
+
+<div class="progress-bar bg-warning"
+id="memoryBar"
+style="width:74%">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card metric-card">
+
+<h5>Disk</h5>
+
+<h2 id="diskValue">89%</h2>
+
+<div class="progress">
+
+<div class="progress-bar bg-danger"
+id="diskBar"
+style="width:89%">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card metric-card">
+
+<h5>Network</h5>
+
+<h2 id="networkValue">55%</h2>
+
+<div class="progress">
+
+<div class="progress-bar bg-success"
+id="networkBar"
+style="width:55%">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Services + Alerts -->
+
+<div class="row mt-4">
+
+<!-- Services -->
+
+<div class="col-lg-7">
+
+<div class="card">
+
+<div class="card-header">
+
+<h5>Services</h5>
+
+</div>
+
+<ul class="list-group list-group-flush">
+
+<li class="list-group-item service-row"
+data-name="Authentication API"
+data-host="auth01.cloud"
+data-status="Operational"
+data-response="32 ms">
+
+<div class="d-flex justify-content-between">
+
+<div>
+
+<strong>Authentication API</strong>
+
+<br>
+
+<small>auth01.cloud</small>
+
+</div>
+
+<span class="badge bg-success">
+Operational
+</span>
+
+</div>
+
+</li>
+
+<li class="list-group-item service-row"
+data-name="Payment Gateway"
+data-host="pay02.cloud"
+data-status="Degraded"
+data-response="145 ms">
+
+<div class="d-flex justify-content-between">
+
+<div>
+
+<strong>Payment Gateway</strong>
+
+<br>
+
+<small>pay02.cloud</small>
+
+</div>
+
+<span class="badge bg-warning text-dark">
+Degraded
+</span>
+
+</div>
+
+</li>
+
+<li class="list-group-item service-row"
+data-name="Database Cluster"
+data-host="db03.cloud"
+data-status="Down"
+data-response="Timeout">
+
+<div class="d-flex justify-content-between">
+
+<div>
+
+<strong>Database Cluster</strong>
+
+<br>
+
+<small>db03.cloud</small>
+
+</div>
+
+<span class="badge bg-danger">
+Down
+</span>
+
+</div>
+
+</li>
+
+<li class="list-group-item service-row"
+data-name="Storage Server"
+data-host="storage01.cloud"
+data-status="Operational"
+data-response="45 ms">
+
+<div class="d-flex justify-content-between">
+
+<div>
+
+<strong>Storage Server</strong>
+
+<br>
+
+<small>storage01.cloud</small>
+
+</div>
+
+<span class="badge bg-success">
+Operational
+</span>
+
+</div>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<!-- Recent Alerts -->
+
+<div class="col-lg-5">
+
+<div class="card">
+
+<div class="card-header">
+
+<h5>Recent Alerts</h5>
+
+</div>
+
+<div class="card-body">
+
+<div class="alert alert-warning">
+
+High CPU usage detected
+
+</div>
+
+<div class="alert alert-danger">
+
+Database connection lost
+
+</div>
+
+<div class="alert alert-success">
+
+Backup completed successfully
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Service Details Modal -->
+
+<div class="modal fade"
+id="serviceModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Service Details
+</h5>
+
+<button class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<p><strong>Name :</strong>
+<span id="modalName"></span></p>
+
+<p><strong>Host :</strong>
+<span id="modalHost"></span></p>
+
+<p><strong>Status :</strong>
+<span id="modalStatus"></span></p>
+
+<p><strong>Response :</strong>
+<span id="modalResponse"></span></p>
+
+<p><strong>Timestamp :</strong>
+<span id="modalTime"></span></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
